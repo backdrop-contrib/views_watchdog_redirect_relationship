@@ -1,0 +1,15 @@
+
+name = Views Watchdog Redirect Relationship
+description = Extends Views Watchdog adding a relationship between Log Message and Redirect Source URL.
+backdrop = 1.x
+type = module
+package = Views
+
+dependencies[] = redirect
+dependencies[] = views_watchdog
+
+maintainers[yorkshire-pudding] = Martin Price
+
+tags[] = URL Handling
+tags[] = Redirect
+tags[] = Logging

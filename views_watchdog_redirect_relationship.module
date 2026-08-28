@@ -1,0 +1,31 @@
+<?php
+/**
+ * @file
+ *
+ * Hooks for Views Watchdog Redirect Relationship module.
+ */
+
+/**
+ * Implements hook_views_api().
+ */
+function views_watchdog_redirect_relationship_views_api() {
+  return array(
+    'api' => '3.0',
+  );
+}
+
+/**
+ * Implements hook_views_data_alter().
+ */
+function views_watchdog_redirect_relationship_views_data_alter(array &$data) {
+  // Alter the Views Watchdog data definition to add a relationship between the
+  // 'message' field and the 'redirect' table with the 'source' field.
+  $data['watchdog']['message']['relationship'] = array(
+    'title' => t('Redirect'),
+    'help' => t('A redirect matching the path given as the message.'),
+    'base' => 'redirect',
+    'base field' => 'source',
+    'handler' => 'views_handler_relationship',
+    'label' => t('Redirect'),
+  );
+}
